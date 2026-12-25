@@ -1,0 +1,17 @@
+packages:
+  - frontend
+  - api
+  - packages/*
+allowBuilds:
+  '@nestjs/core': true
+  '@prisma/engines': true
+  '@prisma/client': true
+  '@parcel/watcher': true
+  sharp: true
+  unrs-resolver: true
+  bcrypt: true
+  esbuild: true
+  prisma: true
+  '@scarf/scarf': false
+  msgpackr-extract: false
+verifyDepsBeforeRun: false

@@ -1,0 +1,37 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm setup:local
+      - run: docker compose up -d --wait
+      - name: Use a database reserved for test fixtures
+        run: |
+          docker compose exec -T db createdb -U trooi trooi_test
+          node --env-file=.env -e 'const url = new URL(process.env.DATABASE_URL); url.pathname = "/trooi_test"; process.stdout.write("DATABASE_URL=" + url.toString() + "\n");' >> "$GITHUB_ENV"
+          printf 'STORAGE_BUCKET=trooi-test\nREDIS_URL=redis://localhost:56379/1\n' >> "$GITHUB_ENV"
+      - run: pnpm db:migrate
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: |
+          pnpm dev > /tmp/trooi-ci.log 2>&1 &
+          for try in {1..90}; do
+            if curl --fail --silent http://localhost:3000/api/v1/health | grep -q '"ok":true'; then
+              pnpm test:e2e
+              exit $?
+            fi
+            sleep 2
+          done
+          tail -50 /tmp/trooi-ci.log
+          exit 1

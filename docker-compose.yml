@@ -1,0 +1,35 @@
+name: trooi
+services:
+  db:
+    platform: linux/amd64
+    build:
+      context: infrastructure
+      dockerfile: Dockerfile.postgis
+    environment:
+      POSTGRES_USER: trooi
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?set PG_PASSWORD}
+      POSTGRES_DB: trooi_dev
+    ports: ["127.0.0.1:55439:5432"]
+    volumes: ["trodb:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trooi -d trooi_dev"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:56379:6379"]
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:51025:1025", "127.0.0.1:58025:8025"]
+  storage:
+    image: elestio/minio:latest
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: trooi
+      MINIO_ROOT_PASSWORD: ${STORAGE_SECRET:?set STORAGE_SECRET}
+    volumes: ["uploads:/data"]
+    ports: ["127.0.0.1:59000:9000"]
+volumes:
+  trodb:
+  uploads:

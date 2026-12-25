@@ -1,0 +1,41 @@
+@use "../variables" as *;
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: $spacing-3 $spacing-4;
+  background-color: $color-surface;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text-main;
+  font-size: $font-base;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $color-text-muted;
+    opacity: 0.7;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: $color-border-hover;
+  }
+
+  &:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px $color-primary-focus;
+  }
+
+  &:disabled {
+    background-color: $color-surface-muted;
+    cursor: not-allowed;
+    color: $color-text-disabled;
+  }
+}
+
+.error {
+  border-color: $color-error !important;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(222, 100, 86, 0.2) !important;
+  }
+}

@@ -1,0 +1,37 @@
+// ==========================================
+// MÀU SẮC (ẤM ÁP & THÂN THIỆN)
+// ==========================================
+
+// Màu chính (Teal dịu / Bạc hà đậm)
+$color-primary: #2F8F83;
+$color-primary-hover: #267A70;
+$color-primary-light: #EBF5F3;
+$color-primary-focus: rgba(47, 143, 131, 0.25);
+
+// Màu nhấn (Cam đất / Vàng mật ong nhạt)
+$color-accent: #E8A06A;
+$color-accent-hover: #D98F56;
+$color-accent-light: #FDF4EC;
+
+// Màu nền và bề mặt
+$color-bg: #FBF7F2;          // Nền trang màu kem ấm
+$color-surface: #FFFFFF;     // Nền thẻ trắng ngà sạch sẽ
+$color-surface-muted: #F5EFEB; // Nền phụ nhẹ nhàng
+
+// Màu chữ
+$color-text-main: #3B3632;   // Nâu xám đậm, dịu mắt hơn đen thuần
+$color-text-muted: #7A726B;  // Nâu xám nhạt cho nhãn phụ, mô tả
+$color-text-disabled: #B4ACA4;
+
+// Trạng thái hệ thống (Ấm & Mềm, không chói)
+$color-success: #4E9F76;
+$color-success-bg: #EDF7F1;
+$color-warning: #E5A93C;
+$color-warning-bg: #FEF7EC;
+$color-error: #DE6456;       // Đỏ san hô dịu
+$color-error-bg: #FDF1EF;
+
+// Đường viền
+$color-border: #EFE8DE;
+$color-border-hover: #D8CEBF;
+$color-border-focus: #2F8F83;

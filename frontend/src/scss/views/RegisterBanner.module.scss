@@ -1,0 +1,168 @@
+@use "../variables" as *;
+
+.illustrationCol {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  padding: $spacing-8;
+  flex: 1.05;
+
+  @media (min-width: 860px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+.bgImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1;
+
+  &:hover {
+    transform: scale(1.03);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 30, 26, 0.38) 0%,
+    rgba(20, 24, 22, 0.72) 45%,
+    rgba(14, 18, 16, 0.94) 100%
+  );
+  z-index: 2;
+}
+
+.storyContent {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: $spacing-6;
+}
+
+.storyBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: 6px $spacing-3;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: $radius-full;
+  color: #ffffff;
+  font-size: $font-xs;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.storyBadgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #facc15;
+  box-shadow: 0 0 8px #facc15;
+}
+
+.storyBody {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.storyTitle {
+  font-size: $font-2xl;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.storyDesc {
+  font-size: $font-sm;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.6;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  margin-top: $spacing-1;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-3;
+}
+
+.featureIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(47, 143, 131, 0.35);
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  color: #5eead4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.featureTitle {
+  font-size: $font-sm;
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+}
+
+.featureDesc {
+  font-size: $font-xs;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.socialProof {
+  margin-top: auto;
+}
+
+.proofBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-3;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: $radius-md;
+  color: #ffffff;
+  font-size: $font-xs;
+  font-weight: 600;
+}
+
+.starIcon {
+  color: #fbbf24;
+  font-size: $font-sm;
+}

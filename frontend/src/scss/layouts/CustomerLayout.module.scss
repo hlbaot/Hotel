@@ -1,0 +1,143 @@
+@use "../variables" as *;
+
+.layoutWrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $color-bg;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: $spacing-6;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.navLink {
+  font-size: $font-sm;
+  font-weight: 600;
+  color: $color-text-main;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.userSection {
+  display: none;
+  align-items: center;
+  gap: $spacing-3;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.greeting {
+  font-size: $font-sm;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text-main;
+  }
+}
+
+.mobileToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.mobileNavDrawer {
+  padding: $spacing-4;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.mobileUserInfo {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: $spacing-2;
+  border-bottom: 1px solid $color-border;
+}
+
+.mobileUserName {
+  font-weight: 700;
+  color: $color-text-main;
+}
+
+.mobileUserRole {
+  font-size: $font-xs;
+  color: $color-text-muted;
+}
+
+.mobileNavLink {
+  padding: $spacing-2 0;
+  font-weight: 600;
+}
+
+.mainContent {
+  flex-grow: 1;
+  padding: $spacing-6 0;
+}
+
+.footer {
+  background-color: $color-surface;
+  border-top: 1px solid $color-border;
+  padding: $spacing-4 0;
+}
+
+.footerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: $font-xs;
+  color: $color-text-muted;
+}
+
+.backHome {
+  color: $color-primary;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

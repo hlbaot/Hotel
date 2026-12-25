@@ -1,0 +1,126 @@
+@use "../variables" as *;
+
+.dashboardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.welcomeBanner {
+  background: linear-gradient(135deg, $color-primary-light 0%, #FAF0E6 100%);
+  padding: $spacing-6;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+}
+
+.title {
+  font-size: $font-xl;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: $spacing-2;
+}
+
+.subtitle {
+  font-size: $font-sm;
+  color: $color-text-muted;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-4;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-2;
+}
+
+.statTitle {
+  font-size: $font-xs;
+  font-weight: 700;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.statIcon {
+  font-size: $font-lg;
+}
+
+.statValue {
+  font-size: $font-2xl;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: 4px;
+}
+
+.statNote {
+  font-size: $font-xs;
+  color: $color-primary;
+  font-weight: 600;
+}
+
+.recentSection {
+  margin-top: $spacing-2;
+}
+
+.sectionHeading {
+  font-size: $font-md;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: $spacing-4;
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3 0;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.activityDot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-full;
+  background-color: $color-primary;
+  flex-shrink: 0;
+}
+
+.activityText {
+  flex-grow: 1;
+  font-size: $font-sm;
+  color: $color-text-main;
+}
+
+.activityTime {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  flex-shrink: 0;
+}

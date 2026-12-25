@@ -1,0 +1,160 @@
+@use "../variables" as *;
+
+.profileContainer {
+  max-width: 900px;
+}
+
+.pageHeader {
+  margin-bottom: $spacing-6;
+}
+
+.pageTitle {
+  font-size: $font-2xl;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: $spacing-1;
+}
+
+.pageSubtitle {
+  font-size: $font-sm;
+  color: $color-text-muted;
+}
+
+.gridCols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-6;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.infoCard,
+.contractCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  margin-bottom: $spacing-6;
+  padding-bottom: $spacing-4;
+  border-bottom: 1px solid $color-border;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-full;
+  background-color: $color-primary-light;
+  color: $color-primary;
+  font-size: $font-xl;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userName {
+  font-size: $font-lg;
+  font-weight: 800;
+  color: $color-text-main;
+}
+
+.roleBadge {
+  display: inline-block;
+  font-size: $font-xs;
+  font-weight: 700;
+  color: $color-primary;
+  background-color: $color-primary-light;
+  padding: 2px $spacing-2;
+  border-radius: $radius-full;
+  margin-top: 2px;
+}
+
+.detailsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-sm;
+  padding: $spacing-2 0;
+  border-bottom: 1px solid rgba(239, 232, 222, 0.5);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.detailLabel {
+  color: $color-text-muted;
+}
+
+.detailValue {
+  font-weight: 600;
+  color: $color-text-main;
+}
+
+.statusActive {
+  color: $color-success;
+  font-weight: 700;
+}
+
+.cardTitle {
+  font-size: $font-lg;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: 2px;
+}
+
+.roomType {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  margin-bottom: $spacing-4;
+}
+
+.contractDetails {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  margin-bottom: $spacing-5;
+}
+
+.contractItem {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-sm;
+  padding: $spacing-2 0;
+  border-bottom: 1px solid rgba(239, 232, 222, 0.5);
+}
+
+.contractLabel {
+  color: $color-text-muted;
+}
+
+.priceHighlight {
+  font-weight: 800;
+  color: $color-primary;
+}
+
+.contractValue {
+  font-weight: 600;
+  color: $color-text-main;
+}
+
+.comingSoonBox {
+  margin-top: auto;
+  padding: $spacing-3 $spacing-4;
+  background-color: $color-surface-muted;
+  border-radius: $radius-md;
+  font-size: $font-xs;
+  color: $color-text-muted;
+  line-height: 1.5;
+}

@@ -1,70 +1,41 @@
 package com.example.backend.presentation.dto.auth;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank; // Annotation kiểm tra chuỗi không được null, không được rỗng và không chỉ toàn khoảng trắng
+import jakarta.validation.constraints.Size;     // Annotation kiểm tra độ dài chuỗi (tối thiểu / tối đa)
 
-public class RegisterRequest {
+/**
+ * TẦNG: presentation/dto/auth (Data Transfer Object - Đối tượng truyền tải dữ liệu)
+ * NHIỆM VỤ: Hứng dữ liệu JSON gửi lên từ Client (Postman/Frontend) trong request ĐĂNG KÝ tài khoản.
+ * KHÔNG ĐƯỢC LÀM: Không chứa code lưu database, không chứa logic kiểm tra trùng username.
+ *
+ * KHÁI NIỆM MỚI TRONG JAVA 14+:
+ * - `record`: Là một cấu trúc đặc biệt của Java hiện đại dùng để tạo các class chỉ để chứa dữ liệu bất biến (immutable data carrier).
+ * - Java tự động sinh sẵn cho bạn constructor, getter (dưới dạng tenThuocTinh()), equals(), hashCode(), và toString() mà không cần viết tay hay dùng Lombok.
+ */
+public record RegisterRequest(
 
-    @NotBlank(message = "Username không được để trống")
-    private String username;
+        // Ràng buộc: Bắt buộc phải nhập tên đăng nhập
+        @NotBlank(message = "Tên đăng nhập không được để trống")
+        String username,
 
-    @NotBlank(message = "Password không được để trống")
-    private String password;
+        // Ràng buộc: Mật khẩu không được để trống và tối thiểu 6 ký tự
+        @NotBlank(message = "Mật khẩu không được để trống")
+        @Size(min = 6, message = "Mật khẩu phải có tối thiểu 6 ký tự")
+        String password,
 
-    @NotBlank(message = "Họ tên không được để trống")
-    private String fullName;
+        // Ràng buộc: Họ tên là thông tin bắt buộc đối với khách thuê
+        @NotBlank(message = "Họ và tên không được để trống")
+        String fullName,
 
-    private String phone;
+        // Số điện thoại liên hệ (tùy chọn)
+        String phone,
 
-    private String cccd;
-
-    public RegisterRequest() {
-    }
-
-    public RegisterRequest(String username, String password, String fullName, String phone, String cccd) {
-        this.username = username;
-        this.password = password;
-        this.fullName = fullName;
-        this.phone = phone;
-        this.cccd = cccd;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getFullName() {
-        return fullName;
-    }
-
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getCccd() {
-        return cccd;
-    }
-
-    public void setCccd(String cccd) {
-        this.cccd = cccd;
-    }
+        // Căn cước công dân / CMND (tùy chọn)
+        String idCard
+) {
+    /*
+     * Mối quan hệ liên kết:
+     * - Được gọi bởi: AuthController (nhận request body từ client), AuthService (đọc thông tin đăng ký).
+     * - Gọi tới: Không gọi tới file nào khác.
+     */
 }

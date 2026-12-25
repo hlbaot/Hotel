@@ -1,0 +1,529 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ai_conversations {
+  id          String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id     String        @db.Uuid
+  title       String
+  criteria    Json          @default("{}")
+  updated     DateTime      @default(now()) @db.Timestamptz(6)
+  users       users         @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  ai_messages ai_messages[]
+}
+
+model ai_messages {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  conversation_id  String           @db.Uuid
+  question         String
+  answer           String
+  ids              String[]         @db.Uuid
+  created          DateTime         @default(now()) @db.Timestamptz(6)
+  ai_conversations ai_conversations @relation(fields: [conversation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model ai_tool_logs {
+  id      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tool    String
+  elapsed Int
+  success Boolean
+  created DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model amenities {
+  code           String           @id
+  label          String
+  room_amenities room_amenities[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model appointments {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slot_id    String   @db.Uuid
+  tenant     String   @db.Uuid
+  listing_id String   @db.Uuid
+  status     String   @default("PENDING")
+  created    DateTime @default(now()) @db.Timestamptz(6)
+  listings   listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  slots      slots    @relation(fields: [slot_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users      users    @relation(fields: [tenant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([tenant, created])
+}
+
+model audit_logs {
+  id      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor   String?  @db.Uuid
+  action  String
+  target  String   @db.Uuid
+  created DateTime @default(now()) @db.Timestamptz(6)
+  users   users?   @relation(fields: [actor], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model campus_locations {
+  campus_id String                    @id @db.Uuid
+  lon       Float
+  lat       Float
+  point     Unsupported("geography")? @default(dbgenerated("(st_setsrid(st_makepoint(lon, lat), 4326))::geography"))
+  campuses  campuses                  @relation(fields: [campus_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([point], type: Gist)
+}
+
+model campuses {
+  id               String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  university_id    String            @db.Uuid
+  name             String
+  address          String
+  source           String
+  verified         Boolean           @default(false)
+  updated          DateTime          @default(now()) @db.Timestamptz(6)
+  campus_locations campus_locations?
+  universities     universities      @relation(fields: [university_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([university_id, name])
+}
+
+model comparison {
+  user_id    String   @db.Uuid
+  listing_id String   @db.Uuid
+  listings   listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users      users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([user_id, listing_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This table contains exclusion constraints and requires additional setup for migrations. Visit https://pris.ly/d/exclusion-constraints for more info.
+model contracts {
+  id       String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  room_id  String     @db.Uuid
+  tenant   String     @db.Uuid
+  rent     Int
+  deposit  Int
+  starts   DateTime   @db.Date
+  ends     DateTime   @db.Date
+  terms    String
+  fees     Int        @default(0)
+  status   String     @default("DRAFT")
+  created  DateTime   @default(now()) @db.Timestamptz(6)
+  rooms    rooms      @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users    users      @relation(fields: [tenant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  invoices invoices[]
+
+  @@index([tenant])
+}
+
+model conversations {
+  id                                    String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant                                String     @db.Uuid
+  listing_id                            String     @db.Uuid
+  blocked_by                            String?    @db.Uuid
+  updated                               DateTime   @default(now()) @db.Timestamptz(6)
+  users_conversations_blocked_byTousers users?     @relation("conversations_blocked_byTousers", fields: [blocked_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listings                              listings   @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users_conversations_tenantTousers     users      @relation("conversations_tenantTousers", fields: [tenant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  messages                              messages[]
+
+  @@unique([tenant, listing_id])
+}
+
+model favorites {
+  user_id    String   @db.Uuid
+  listing_id String   @db.Uuid
+  collection String   @default("Yêu thích")
+  created    DateTime @default(now()) @db.Timestamptz(6)
+  listings   listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users      users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([user_id, listing_id])
+}
+
+model imports {
+  id      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  owner   String   @db.Uuid
+  source  String
+  digest  String
+  status  String
+  errors  Json     @default("[]")
+  created DateTime @default(now()) @db.Timestamptz(6)
+  users   users    @relation(fields: [owner], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([owner, digest])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model invoice_items {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoice_id String   @db.Uuid
+  label      String
+  amount     BigInt
+  invoices   invoices @relation(fields: [invoice_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model invoices {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contract_id    String           @db.Uuid
+  period         DateTime         @db.Date
+  due            DateTime         @db.Date
+  discount       Int              @default(0)
+  total          BigInt
+  status         String           @default("UNPAID")
+  created        DateTime         @default(now()) @db.Timestamptz(6)
+  invoice_items  invoice_items[]
+  contracts      contracts        @relation(fields: [contract_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  meter_readings meter_readings[]
+  payments       payments[]
+
+  @@unique([contract_id, period])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model landlord_profiles {
+  user_id    String       @id @db.Uuid
+  display    String
+  state      String       @default("PENDING")
+  users      users        @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  properties properties[]
+}
+
+model listing_embeddings {
+  listing_id String                @id @db.Uuid
+  embedding  Unsupported("vector")
+  model      String
+  updated    DateTime              @default(now()) @db.Timestamptz(6)
+  listings   listings              @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model listing_media {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  listing_id String   @db.Uuid
+  position   Int
+  url        String
+  listings   listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([listing_id, position])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
+model listings {
+  id                 String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  room_id            String              @db.Uuid
+  slug               String              @unique
+  title              String
+  description        String
+  state              String              @default("DRAFT")
+  available          DateTime            @default(dbgenerated("CURRENT_DATE")) @db.Date
+  updated            DateTime            @default(now()) @db.Timestamptz(6)
+  verified_at        DateTime?           @db.Timestamptz(6)
+  demo               Boolean             @default(false)
+  source             String              @default("OWNER")
+  views              Int                 @default(0)
+  reason             String?
+  appointments       appointments[]
+  comparison         comparison[]
+  conversations      conversations[]
+  favorites          favorites[]
+  listing_embeddings listing_embeddings?
+  listing_media      listing_media[]
+  rooms              rooms               @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  recent             recent[]
+  reports            reports[]
+  reviews            reviews[]
+
+  @@index([state, updated(sort: Desc)])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin)
+}
+
+model messages {
+  id              String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  conversation_id String        @db.Uuid
+  sender          String        @db.Uuid
+  body            String
+  created         DateTime      @default(now()) @db.Timestamptz(6)
+  read_at         DateTime?     @db.Timestamptz(6)
+  conversations   conversations @relation(fields: [conversation_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users           users         @relation(fields: [sender], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([conversation_id, created])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model meter_readings {
+  invoice_id    String   @db.Uuid
+  unit          String
+  previous      Int
+  current_value Int
+  rate          Int
+  invoices      invoices @relation(fields: [invoice_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([invoice_id, unit])
+}
+
+model notification_preferences {
+  user_id String  @id @db.Uuid
+  enabled Boolean @default(true)
+  users   users   @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model notifications {
+  id      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id String   @db.Uuid
+  body    String
+  seen    Boolean  @default(false)
+  created DateTime @default(now()) @db.Timestamptz(6)
+  dedup   String?
+  users   users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([user_id, dedup])
+  @@index([user_id, created(sort: Desc)])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model payments {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoice_id  String   @db.Uuid
+  amount      BigInt
+  recorded_by String   @db.Uuid
+  reference   String
+  created     DateTime @default(now()) @db.Timestamptz(6)
+  invoices    invoices @relation(fields: [invoice_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users       users    @relation(fields: [recorded_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([invoice_id, reference])
+}
+
+model preferences {
+  user_id  String @id @db.Uuid
+  criteria Json
+  users    users  @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model pricing_details {
+  room_id     String @id @db.Uuid
+  electricity Int?
+  water       Int?
+  internet    Int?
+  parking     Int?
+  management  Int?
+  other       Int?
+  rooms       rooms  @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model properties {
+  id                 String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  owner              String              @db.Uuid
+  name               String
+  address            String
+  city               String
+  district           String
+  description        String              @default("")
+  rules              String              @default("")
+  amenities          String[]            @default([])
+  deleted            DateTime?           @db.Timestamptz(6)
+  created            DateTime            @default(now()) @db.Timestamptz(6)
+  landlord_profiles  landlord_profiles   @relation(fields: [owner], references: [user_id], onDelete: NoAction, onUpdate: NoAction)
+  property_locations property_locations?
+  rooms              rooms[]
+
+  @@index([owner])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model property_locations {
+  property_id String                    @id @db.Uuid
+  lon         Float
+  lat         Float
+  point       Unsupported("geography")? @default(dbgenerated("(st_setsrid(st_makepoint((round((lon)::numeric, 3))::double precision, (round((lat)::numeric, 3))::double precision), 4326))::geography"))
+  properties  properties                @relation(fields: [property_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([point], type: Gist)
+}
+
+model recent {
+  user_id    String   @db.Uuid
+  listing_id String   @db.Uuid
+  seen       DateTime @default(now()) @db.Timestamptz(6)
+  listings   listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users      users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([user_id, listing_id])
+}
+
+model refresh_sessions {
+  id      String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id String    @db.Uuid
+  family  String    @db.Uuid
+  digest  String    @unique
+  expires DateTime  @db.Timestamptz(6)
+  revoked DateTime? @db.Timestamptz(6)
+  created DateTime  @default(now()) @db.Timestamptz(6)
+  users   users     @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([family])
+  @@index([user_id, revoked])
+}
+
+model reports {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  reporter   String   @db.Uuid
+  listing_id String   @db.Uuid
+  reason     String
+  status     String   @default("OPEN")
+  created    DateTime @default(now()) @db.Timestamptz(6)
+  listings   listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users      users    @relation(fields: [reporter], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model reviews {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant       String   @db.Uuid
+  listing_id   String   @db.Uuid
+  rating       Int
+  owner_rating Int
+  body         String
+  status       String   @default("PENDING")
+  created      DateTime @default(now()) @db.Timestamptz(6)
+  listings     listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users        users    @relation(fields: [tenant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([tenant, listing_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model roles {
+  code       String       @id
+  user_roles user_roles[]
+}
+
+model room_amenities {
+  room_id   String    @db.Uuid
+  code      String
+  amenities amenities @relation(fields: [code], references: [code], onDelete: NoAction, onUpdate: NoAction)
+  rooms     rooms     @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([room_id, code])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model rooms {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  property_id     String           @db.Uuid
+  code            String
+  kind            String
+  area            Decimal          @db.Decimal(7, 2)
+  rent            Int
+  deposit         Int?
+  status          String           @default("AVAILABLE")
+  deleted         DateTime?        @db.Timestamptz(6)
+  contracts       contracts[]
+  listings        listings[]
+  pricing_details pricing_details?
+  room_amenities  room_amenities[]
+  properties      properties       @relation(fields: [property_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  slots           slots[]
+}
+
+model searches {
+  id       String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id  String   @db.Uuid
+  criteria Json
+  saved    Boolean  @default(false)
+  enabled  Boolean  @default(true)
+  created  DateTime @default(now()) @db.Timestamptz(6)
+  users    users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([user_id, created(sort: Desc)])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This table contains exclusion constraints and requires additional setup for migrations. Visit https://pris.ly/d/exclusion-constraints for more info.
+model slots {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  room_id      String         @db.Uuid
+  starts       DateTime       @db.Timestamptz(6)
+  ends         DateTime       @db.Timestamptz(6)
+  appointments appointments[]
+  rooms        rooms          @relation(fields: [room_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([id, room_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model spatial_ref_sys {
+  srid      Int     @id
+  auth_name String? @db.VarChar(256)
+  auth_srid Int?
+  srtext    String? @db.VarChar(2048)
+  proj4text String? @db.VarChar(2048)
+}
+
+model tokens {
+  digest  String   @id
+  user_id String   @db.Uuid
+  kind    String
+  expires DateTime @db.Timestamptz(6)
+  users   users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model universities {
+  id       String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name     String     @unique
+  aliases  String[]   @default([])
+  demo     Boolean    @default(false)
+  campuses campuses[]
+}
+
+model user_roles {
+  user_id String @db.Uuid
+  role    String
+  roles   roles  @relation(fields: [role], references: [code], onDelete: NoAction, onUpdate: NoAction)
+  users   users  @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([user_id, role])
+}
+
+model users {
+  id                                            String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                                         String                    @unique
+  name                                          String
+  password                                      String
+  phone                                         String?
+  active                                        Boolean                   @default(true)
+  verified                                      Boolean                   @default(false)
+  onboarded                                     Boolean                   @default(false)
+  created                                       DateTime                  @default(now()) @db.Timestamptz(6)
+  ai_conversations                              ai_conversations[]
+  appointments                                  appointments[]
+  audit_logs                                    audit_logs[]
+  comparison                                    comparison[]
+  contracts                                     contracts[]
+  conversations_conversations_blocked_byTousers conversations[]           @relation("conversations_blocked_byTousers")
+  conversations_conversations_tenantTousers     conversations[]           @relation("conversations_tenantTousers")
+  favorites                                     favorites[]
+  imports                                       imports[]
+  landlord_profiles                             landlord_profiles?
+  messages                                      messages[]
+  notification_preferences                      notification_preferences?
+  notifications                                 notifications[]
+  payments                                      payments[]
+  preferences                                   preferences?
+  recent                                        recent[]
+  refresh_sessions                              refresh_sessions[]
+  reports                                       reports[]
+  reviews                                       reviews[]
+  searches                                      searches[]
+  tokens                                        tokens[]
+  user_roles                                    user_roles[]
+}

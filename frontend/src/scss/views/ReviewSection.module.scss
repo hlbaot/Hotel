@@ -1,0 +1,440 @@
+@use "../variables" as *;
+
+.reviewSection {
+  padding-top: $spacing-12;
+  padding-bottom: $spacing-12;
+  background-color: $color-bg;
+  border-top: 1px solid $color-border;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto $spacing-8;
+}
+
+.sectionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: 6px $spacing-3;
+  background-color: $color-primary-light;
+  color: $color-primary;
+  border-radius: $radius-full;
+  font-size: $font-xs;
+  font-weight: 700;
+  margin-bottom: $spacing-3;
+  letter-spacing: 0.02em;
+}
+
+.sectionTitle {
+  font-size: $font-2xl;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: $spacing-2;
+
+  @media (min-width: 768px) {
+    font-size: $font-3xl;
+  }
+}
+
+.sectionDesc {
+  font-size: $font-base;
+  color: $color-text-muted;
+  line-height: 1.6;
+}
+
+// Summary Score Card
+.summaryCard {
+  background: #ffffff;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $spacing-6;
+  margin-bottom: $spacing-8;
+  box-shadow: $shadow-xs;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-6;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 240px 1fr;
+    align-items: center;
+  }
+}
+
+.scoreBlock {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid $color-border;
+  padding-bottom: $spacing-5;
+
+  @media (min-width: 768px) {
+    border-bottom: none;
+    border-right: 1px solid $color-border;
+    padding-bottom: 0;
+    padding-right: $spacing-6;
+  }
+}
+
+.scoreBig {
+  font-size: 52px;
+  font-weight: 900;
+  color: $color-primary;
+  line-height: 1;
+}
+
+.starsRow {
+  display: flex;
+  gap: 3px;
+  color: #f59e0b;
+  font-size: $font-lg;
+  margin: $spacing-2 0 4px;
+}
+
+.scoreSub {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  font-weight: 600;
+}
+
+.traitsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-3;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.traitItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-2 $spacing-3;
+  background-color: $color-bg;
+  border-radius: $radius-md;
+  font-size: $font-sm;
+  color: $color-text-main;
+}
+
+.traitScore {
+  font-weight: 700;
+  color: $color-primary;
+}
+
+// 2 Cột: Reviews List + Form
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-8;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.15fr 0.95fr;
+    align-items: flex-start;
+  }
+}
+
+// Cột danh sách đánh giá
+.reviewsCol {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.reviewsColHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-1;
+}
+
+.reviewsCount {
+  font-size: $font-md;
+  font-weight: 800;
+  color: $color-text-main;
+}
+
+.reviewCard {
+  background: #ffffff;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-5;
+  box-shadow: $shadow-xs;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.newReviewBadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: $color-accent-light;
+  color: #c25e1a;
+  padding: 2px $spacing-2;
+  border-radius: $radius-xs;
+  margin-bottom: $spacing-2;
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3;
+  margin-bottom: $spacing-3;
+}
+
+.authorMeta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: $font-md;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: $shadow-xs;
+}
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.authorName {
+  font-size: $font-base;
+  font-weight: 800;
+  color: $color-text-main;
+}
+
+.verifiedTag {
+  font-size: 10px;
+  font-weight: 700;
+  color: $color-success;
+  background-color: $color-success-bg;
+  padding: 1px 6px;
+  border-radius: $radius-full;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.roomDate {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  margin-top: 2px;
+}
+
+.ratingStars {
+  display: flex;
+  color: #f59e0b;
+  font-size: 15px;
+}
+
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-1;
+  margin-bottom: $spacing-3;
+}
+
+.reviewTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: $color-primary;
+  background-color: $color-primary-light;
+  padding: 2px $spacing-2;
+  border-radius: $radius-sm;
+}
+
+.comment {
+  font-size: $font-sm;
+  color: $color-text-main;
+  line-height: 1.6;
+}
+
+// Cột Form Feedback bên phải
+.formCard {
+  background: #ffffff;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  padding: $spacing-6;
+  box-shadow: $shadow-md;
+  position: sticky;
+  top: 96px;
+}
+
+.formHeader {
+  margin-bottom: $spacing-5;
+}
+
+.formTitle {
+  font-size: $font-xl;
+  font-weight: 800;
+  color: $color-text-main;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.formSubtitle {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.starRatingPicker {
+  margin-bottom: $spacing-4;
+}
+
+.starPickerLabel {
+  display: block;
+  font-size: $font-xs;
+  font-weight: 700;
+  color: $color-text-main;
+  margin-bottom: $spacing-2;
+}
+
+.starButtons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.starBtn {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: transform 0.15s ease, color 0.15s ease;
+  padding: 0 2px;
+
+  &:hover {
+    transform: scale(1.15);
+  }
+}
+
+.starBtnActive {
+  color: #f59e0b;
+}
+
+.starLabelHint {
+  margin-left: $spacing-3;
+  font-size: $font-xs;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.tagsPicker {
+  margin-bottom: $spacing-4;
+}
+
+.tagsPickerLabel {
+  display: block;
+  font-size: $font-xs;
+  font-weight: 700;
+  color: $color-text-main;
+  margin-bottom: $spacing-2;
+}
+
+.tagPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tagPillBtn {
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: $color-text-muted;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+}
+
+.tagPillBtnSelected {
+  background-color: $color-primary;
+  color: #ffffff !important;
+  border-color: $color-primary;
+}
+
+.formSelect {
+  width: 100%;
+  padding: $spacing-3 $spacing-4;
+  font-size: $font-sm;
+  color: $color-text-main;
+  background-color: #ffffff;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-md;
+  outline: none;
+  transition: border-color $transition-fast;
+  font-family: inherit;
+
+  &:focus {
+    border-color: $color-primary;
+  }
+}
+
+.textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: $spacing-3 $spacing-4;
+  font-size: $font-sm;
+  color: $color-text-main;
+  background-color: #ffffff;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-md;
+  outline: none;
+  resize: vertical;
+  transition: border-color $transition-fast;
+  font-family: inherit;
+
+  &:focus {
+    border-color: $color-primary;
+  }
+}
+
+.submitSuccess {
+  background-color: $color-success-bg;
+  border: 1px solid rgba(78, 159, 118, 0.4);
+  color: #1e643e;
+  border-radius: $radius-md;
+  padding: $spacing-3;
+  margin-bottom: $spacing-4;
+  font-size: $font-xs;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}

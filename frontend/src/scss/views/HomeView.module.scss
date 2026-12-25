@@ -1,0 +1,542 @@
+@use "../variables" as *;
+
+// ==========================================
+// HERO SECTION VỚI SLIDE NỀN FULL TOÀN DIỆN
+// ==========================================
+.heroSection {
+  position: relative;
+  width: 100%;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: $spacing-12 0;
+
+  @media (min-width: 768px) {
+    min-height: 660px;
+    padding: $spacing-12 0 $spacing-10;
+  }
+}
+
+// Background Slider
+.slidesContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slideItem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 900ms ease-in-out, transform 6500ms ease-out;
+  pointer-events: none;
+}
+
+.slideActive {
+  opacity: 1;
+  transform: scale(1.05);
+  pointer-events: auto;
+}
+
+.slideImage {
+  object-fit: cover;
+}
+
+// Lớp phủ Gradient làm nổi bật chữ & tạo chiều sâu
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 28, 25, 0.58) 0%,
+    rgba(10, 20, 18, 0.72) 45%,
+    rgba(7, 14, 13, 0.92) 100%
+  );
+  z-index: 2;
+}
+
+// Nội dung Hero ở giữa
+.heroInner {
+  position: relative;
+  z-index: 3;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: 6px $spacing-4;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: $radius-full;
+  font-size: $font-xs;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: $spacing-4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #5eead4;
+  box-shadow: 0 0 10px #5eead4;
+}
+
+.heroTitle {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: $spacing-4;
+  letter-spacing: -0.02em;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+
+  @media (min-width: 640px) {
+    font-size: 44px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 52px;
+  }
+}
+
+.heroSubtitle {
+  font-size: $font-base;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
+  margin-bottom: $spacing-6;
+  max-width: 700px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  @media (min-width: 768px) {
+    font-size: $font-md;
+  }
+}
+
+.heroActions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  width: 100%;
+  max-width: 380px;
+  margin-bottom: $spacing-5;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+  }
+}
+
+.btnRegisterHero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-3 $spacing-6;
+  font-size: $font-base;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: $radius-md;
+  text-decoration: none;
+  transition: all $transition-normal;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+.slideCaptionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: 6px $spacing-4;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: $radius-full;
+  font-size: $font-xs;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: $spacing-6;
+}
+
+// Nút điều khiển Slide Prev / Next
+.sliderNavBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.32);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.prevBtn {
+  left: $spacing-4;
+
+  @media (min-width: 1024px) {
+    left: $spacing-8;
+  }
+}
+
+.nextBtn {
+  right: $spacing-4;
+
+  @media (min-width: 1024px) {
+    right: $spacing-8;
+  }
+}
+
+// Pagination Dots
+.sliderDots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: $spacing-6;
+}
+
+.sliderDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  padding: 0;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.75);
+  }
+}
+
+.sliderDotActive {
+  width: 28px;
+  border-radius: $radius-full;
+  background-color: #5eead4;
+  box-shadow: 0 0 10px #5eead4;
+}
+
+// Glassmorphism Stats Bar
+.statsBar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-4;
+  width: 100%;
+  max-width: 860px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: $spacing-4 $spacing-6;
+  border-radius: $radius-xl;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, 1fr);
+    padding: $spacing-5 $spacing-8;
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.statNumber {
+  font-size: $font-xl;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+// Features Section
+.featuresSection {
+  padding-top: $spacing-12;
+  padding-bottom: $spacing-8;
+  background-color: #ffffff;
+  border-bottom: 1px solid $color-border;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-6;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.featureCard {
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-6;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-md;
+    border-color: rgba(47, 143, 131, 0.4);
+  }
+}
+
+.featureIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: $shadow-xs;
+  margin-bottom: $spacing-4;
+}
+
+.featureTitle {
+  font-size: $font-md;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: $spacing-2;
+}
+
+.featureDesc {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  line-height: 1.5;
+}
+
+// Danh sách phòng
+.roomSection {
+  padding-top: $spacing-12;
+  padding-bottom: $spacing-12;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: $spacing-8;
+}
+
+.sectionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: 4px $spacing-3;
+  background-color: $color-accent-light;
+  color: #c25e1a;
+  border-radius: $radius-full;
+  font-size: $font-xs;
+  font-weight: 700;
+  margin-bottom: $spacing-2;
+}
+
+.sectionTitle {
+  font-size: $font-2xl;
+  font-weight: 800;
+  color: $color-text-main;
+  margin-bottom: $spacing-2;
+
+  @media (min-width: 768px) {
+    font-size: $font-3xl;
+  }
+}
+
+.sectionDesc {
+  font-size: $font-base;
+  color: $color-text-muted;
+}
+
+.loadingPlaceholder {
+  text-align: center;
+  padding: $spacing-8;
+  color: $color-text-muted;
+}
+
+.roomGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-6;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.roomCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: $radius-lg;
+}
+
+.roomImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: #E6F0EB;
+}
+
+.roomImage {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+
+  .roomCard:hover & {
+    transform: scale(1.06);
+  }
+}
+
+.statusBadge {
+  position: absolute;
+  top: $spacing-3;
+  right: $spacing-3;
+  font-size: $font-xs;
+  font-weight: 700;
+  padding: 4px $spacing-3;
+  border-radius: $radius-full;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2;
+  box-shadow: $shadow-xs;
+}
+
+.statusAvailable {
+  background-color: rgba(237, 247, 241, 0.95);
+  color: $color-success;
+  border: 1px solid rgba(78, 159, 118, 0.3);
+}
+
+.statusOccupied {
+  background-color: rgba(245, 239, 235, 0.95);
+  color: $color-text-muted;
+  border: 1px solid $color-border;
+}
+
+.statusMaintenance {
+  background-color: rgba(254, 247, 236, 0.95);
+  color: #B57D1C;
+  border: 1px solid rgba(229, 169, 60, 0.3);
+}
+
+.areaBadgeOverlay {
+  position: absolute;
+  bottom: $spacing-3;
+  left: $spacing-3;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px $spacing-2;
+  border-radius: $radius-sm;
+  z-index: 2;
+}
+
+.roomBody {
+  padding: $spacing-5;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.roomHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: $spacing-1;
+}
+
+.roomNumber {
+  font-size: $font-lg;
+  font-weight: 800;
+  color: $color-text-main;
+}
+
+.roomPrice {
+  font-size: $font-md;
+  font-weight: 900;
+  color: $color-primary;
+}
+
+.roomDesc {
+  font-size: $font-sm;
+  color: $color-text-muted;
+  line-height: 1.5;
+  margin: $spacing-3 0 $spacing-5;
+  flex-grow: 1;
+}
+
+.roomFooter {
+  margin-top: auto;
+}
+
+.actionBtnLink {
+  display: block;
+  text-decoration: none;
+}

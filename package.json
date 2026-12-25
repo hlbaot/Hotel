@@ -1,0 +1,23 @@
+{
+  "name": "tro-oi",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter frontend --filter @tro/api dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter @tro/api dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm --filter @tro/api test",
+    "test:e2e": "playwright test",
+    "db:migrate": "pnpm --filter @tro/api migrate",
+    "setup:local": "node scripts/setup-local.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "prettier": "^3.7.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

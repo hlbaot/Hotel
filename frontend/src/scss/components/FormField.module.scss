@@ -1,0 +1,52 @@
+@use "../variables" as *;
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+  margin-bottom: $spacing-4;
+  width: 100%;
+}
+
+.label {
+  font-size: $font-sm;
+  font-weight: 700;
+  color: $color-text-main;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.requiredMark {
+  color: $color-error;
+  font-size: $font-sm;
+}
+
+.inputWrapper {
+  width: 100%;
+}
+
+.hintText {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  margin-top: 2px;
+}
+
+.errorText {
+  font-size: $font-xs;
+  font-weight: 600;
+  color: $color-error;
+  margin-top: 4px;
+  animation: fadeIn 200ms ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

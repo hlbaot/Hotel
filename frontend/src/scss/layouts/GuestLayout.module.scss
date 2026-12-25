@@ -1,0 +1,160 @@
+@use "../variables" as *;
+
+.layoutWrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $color-bg;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(251, 247, 242, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $color-border;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: $spacing-6;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.navLink {
+  font-size: $font-sm;
+  font-weight: 600;
+  color: $color-text-main;
+  padding: $spacing-2;
+  border-radius: $radius-sm;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.active {
+  color: $color-primary;
+  font-weight: 700;
+}
+
+.desktopAuth {
+  display: none;
+  align-items: center;
+  gap: $spacing-3;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.mobileToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  color: $color-text-main;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.hamburgerIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.mobileNavDrawer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  padding: $spacing-4;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  animation: slideDown 150ms ease-out;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileNavLink {
+  padding: $spacing-2;
+  font-weight: 600;
+  font-size: $font-base;
+  color: $color-text-main;
+}
+
+.mobileAuthRow {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  margin-top: $spacing-2;
+  padding-top: $spacing-3;
+  border-top: 1px solid $color-border;
+}
+
+.mainContent {
+  flex-grow: 1;
+}
+
+.footer {
+  background-color: $color-surface;
+  border-top: 1px solid $color-border;
+  padding: $spacing-8 0 $spacing-6;
+  margin-top: $spacing-12;
+}
+
+.footerInner {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.footerBrand {
+  max-width: 420px;
+}
+
+.footerDesc {
+  font-size: $font-sm;
+  color: $color-text-muted;
+  margin-top: $spacing-3;
+  line-height: 1.6;
+}
+
+.footerCopy {
+  font-size: $font-xs;
+  color: $color-text-muted;
+}

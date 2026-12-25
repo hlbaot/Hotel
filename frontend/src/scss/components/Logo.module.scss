@@ -1,0 +1,86 @@
+@use "../variables" as *;
+
+.logoLink {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  user-select: none;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-primary;
+  color: #ffffff;
+  border-radius: $radius-md;
+  box-shadow: $shadow-xs;
+}
+
+.textWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-weight: 800;
+  color: $color-primary;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.slogan {
+  font-size: $font-xs;
+  color: $color-text-muted;
+  margin-top: 2px;
+}
+
+// Các kích cỡ
+.sm {
+  .iconWrapper {
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-sm;
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  .brandName {
+    font-size: $font-md;
+  }
+}
+
+.md {
+  .iconWrapper {
+    width: 36px;
+    height: 36px;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  .brandName {
+    font-size: $font-xl;
+  }
+}
+
+.lg {
+  .iconWrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-lg;
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  .brandName {
+    font-size: $font-2xl;
+  }
+}

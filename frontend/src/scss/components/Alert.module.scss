@@ -1,0 +1,80 @@
+@use "../variables" as *;
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-md;
+  font-size: $font-sm;
+  line-height: 1.4;
+  margin-bottom: $spacing-4;
+  animation: slideDown 200ms ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  display: flex;
+  margin-top: 1px;
+}
+
+.svg {
+  width: 18px;
+  height: 18px;
+}
+
+.messageContent {
+  flex-grow: 1;
+  font-weight: 500;
+}
+
+.closeBtn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  font-size: $font-lg;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 0 4px;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// Biến thể màu
+.error {
+  background-color: $color-error-bg;
+  color: $color-error;
+  border: 1px solid rgba(222, 100, 86, 0.3);
+}
+
+.success {
+  background-color: $color-success-bg;
+  color: $color-success;
+  border: 1px solid rgba(78, 159, 118, 0.3);
+}
+
+.warning {
+  background-color: $color-warning-bg;
+  color: #B57D1C;
+  border: 1px solid rgba(229, 169, 60, 0.3);
+}
+
+.info {
+  background-color: $color-primary-light;
+  color: $color-primary;
+  border: 1px solid rgba(47, 143, 131, 0.3);
+}

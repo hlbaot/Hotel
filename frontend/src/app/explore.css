@@ -1,0 +1,406 @@
+.mapCanvas,
+.geoMap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+}
+.mapCanvas {
+  background: var(--mint);
+}
+.maplibregl-map {
+  font: inherit;
+}
+.mapBtn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 8px;
+}
+.mapBtn .icon,
+.searchHere,
+.pin,
+.pinPreview {
+  box-shadow: 0 3px 14px #12393530;
+}
+.searchHere,
+.mapResults {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 28px;
+}
+.searchHere {
+  top: 15px;
+  max-width: calc(100% - 120px);
+  font-size: 13px;
+  padding-inline: 12px;
+}
+.btn.searchHere:active,
+.btn.mapResults:active {
+  transform: translateX(-50%);
+}
+.mapResults {
+  bottom: calc(34px + env(safe-area-inset-bottom));
+}
+.mapWarn {
+  position: absolute;
+  left: 10px;
+  bottom: 42px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 12px;
+  padding: 8px;
+  max-width: 230px;
+}
+.geoMap.fullMap {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  height: 100dvh;
+}
+.pin {
+  border: 2px solid var(--white);
+  border-radius: 22px;
+  background: #197c70;
+  color: var(--white);
+  height: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 11px;
+  min-width: 40px;
+}
+.pin.groupPin {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 14px;
+}
+.pin.active,
+.pin:hover,
+.pin:focus-visible {
+  background: #934420;
+  z-index: 5;
+}
+.maplibregl-ctrl-attrib-inner {
+  color: #182b29;
+}
+.maplibregl-ctrl-group > button.maplibregl-ctrl-zoom-in,
+.maplibregl-ctrl-group > button.maplibregl-ctrl-zoom-out {
+  height: 44px;
+  width: 44px;
+}
+.pinPreview {
+  position: absolute;
+  bottom: 34px;
+  left: 20px;
+  right: 20px;
+  max-width: 440px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.pinPreview > a {
+  flex: 1;
+}
+.pinPreview b {
+  color: var(--deep);
+}
+.scanning:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  left: calc(50% - 60px);
+  top: calc(50% - 60px);
+  animation: scan 1.2s linear infinite;
+}
+@keyframes scan {
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+.scroller {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.searchTools {
+  padding: 14px var(--gutter) 10px;
+  position: sticky;
+  top: var(--head);
+  z-index: 24;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.toolInner,
+.mapChips {
+  margin-inline: auto;
+  max-width: 1600px;
+}
+.explorerInput {
+  flex: 1;
+  position: relative;
+}
+.explorerInput input {
+  padding-right: 48px;
+}
+.explorerInput .icon {
+  position: absolute;
+  right: 3px;
+  border: 0;
+  background: none;
+  color: var(--deep);
+}
+.autoList {
+  position: absolute;
+  top: 100%;
+  background: var(--surface);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  border-radius: 16px;
+}
+.mapChips {
+  padding: 10px 0 1px;
+  white-space: nowrap;
+}
+.mapChips .btn {
+  min-height: 40px;
+  font-size: 13px;
+  padding: 8px 15px;
+  border-radius: 28px;
+}
+.mapChips .btn svg {
+  width: 17px;
+}
+.radius {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--deep);
+}
+.radius input {
+  width: 155px;
+  min-height: 40px;
+}
+.phoneSave,
+.mapResults {
+  display: none;
+}
+.splitMap {
+  display: grid;
+  grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+}
+.mapOn .splitMap {
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+}
+.resultPane {
+  min-width: 0;
+  padding: 20px 24px 60px var(--gutter);
+}
+.resultPane .gridRooms {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.resultsTop {
+  margin-bottom: 16px;
+  gap: 6px;
+}
+.resultsTop h1 {
+  font-size: 20px;
+}
+.resultsTop select {
+  width: auto;
+  font-size: 13px;
+  max-width: 50%;
+}
+.pageNav {
+  justify-content: center;
+  margin-block: 26px;
+}
+.mapPane {
+  position: sticky;
+  top: calc(var(--head) + 122px);
+  height: calc(100dvh - var(--head) - 122px);
+  isolation: isolate;
+}
+.fieldActions {
+  position: sticky;
+  bottom: 0;
+}
+.sheet .stack > details {
+  border-top: 1px solid var(--border);
+}
+summary {
+  font-weight: 600;
+  padding: 14px 0;
+}
+.stack legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.explorer .geoError {
+  font-size: 12px;
+  color: var(--err);
+}
+@media (min-width: 1600px) {
+  .resultPane .gridRooms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mapOn .resultPane .gridRooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1130px) {
+  .mapOn .resultPane .gridRooms {
+    grid-template-columns: 1fr;
+  }
+  .resultPane {
+    padding: 15px;
+  }
+  .resultPane .gridRooms {
+    gap: 14px;
+  }
+  .resultPane .cardText {
+    padding: 13px;
+  }
+  .resultsTop {
+    flex-wrap: wrap;
+  }
+  .resultsTop select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 980px) {
+  .explorer {
+    --tools: 120px;
+  }
+  .explorer .splitMap,
+  .explorer.mapOn .splitMap {
+    display: block;
+  }
+  .resultPane {
+    padding: 15px var(--gutter);
+  }
+  .explorer:not(.mapOn) .mapPane,
+  .mapOn .resultPane {
+    display: none;
+  }
+  .mapOn .mapPane {
+    position: relative;
+    top: 0;
+    height: calc(100dvh - var(--head) - var(--tools));
+    min-height: 320px;
+  }
+  .mapOn .pinPreview {
+    bottom: 94px;
+    left: 12px;
+    right: 12px;
+  }
+  .mapOn .mapResults {
+    display: flex;
+  }
+  .desktopSave,
+  .saveSearch {
+    display: none;
+  }
+  .phoneSave {
+    display: flex;
+  }
+  .mapChips {
+    padding: 9px var(--gutter) 0;
+    margin: 0 calc(-1 * var(--gutter));
+    gap: 7px;
+  }
+  .mapChips .btn {
+    min-height: 44px;
+  }
+  .toolInner {
+    gap: 7px;
+  }
+  .toolInner .btn {
+    padding: 9px 13px;
+  }
+  .searchTools {
+    padding-block: 10px;
+  }
+  .maplibregl-ctrl-bottom-right {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 650px) {
+  .resultPane .gridRooms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resultsTop h1 {
+    font-size: 17px;
+  }
+  .resultsTop select {
+    max-width: 46%;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .hidePhone {
+    display: none;
+  }
+  .explorerInput input {
+    padding-inline: 12px 40px;
+  }
+  .toolInner .btn {
+    padding: 9px 11px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .viewToggle {
+    min-width: 96px;
+  }
+  .autoList {
+    width: calc(100vw - 2 * var(--gutter));
+  }
+  .searchHere.btn {
+    font-size: 12px;
+  }
+  .mapChips .btn {
+    font-size: 12px;
+  }
+  .explorerInput .icon {
+    width: 37px;
+  }
+  .toolInner > button:nth-child(2) {
+    min-width: 44px;
+  }
+  .searchTools {
+    padding-block: 9px;
+  }
+  .radius input {
+    width: 108px;
+  }
+}
+@media (max-width: 370px) {
+  .toolInner .btn {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .resultsTop h1 {
+    font-size: 16px;
+  }
+  .resultsTop select {
+    max-width: 145px;
+  }
+  .searchHere.btn {
+    max-width: 162px;
+    white-space: normal;
+  }
+}

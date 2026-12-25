@@ -1,0 +1,40 @@
+@use "../variables" as *;
+
+.card {
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-normal, box-shadow $transition-normal, border-color $transition-normal;
+  overflow: hidden;
+}
+
+.hoverable {
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-md;
+    border-color: $color-border-hover;
+  }
+}
+
+.padding-none {
+  padding: 0;
+}
+
+.padding-sm {
+  padding: $spacing-3;
+}
+
+.padding-md {
+  padding: $spacing-5;
+  @media (min-width: 768px) {
+    padding: $spacing-6;
+  }
+}
+
+.padding-lg {
+  padding: $spacing-6;
+  @media (min-width: 768px) {
+    padding: $spacing-8;
+  }
+}

@@ -1,0 +1,141 @@
+.authGrid {
+  min-height: calc(100dvh - var(--head));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.authCover {
+  background:
+    linear-gradient(#18332e09, #102a2540),
+    url("/images/auth-login.jpg") center/cover;
+  display: flex;
+  align-items: end;
+  padding: 55px;
+}
+.registerCover {
+  background-image:
+    linear-gradient(#18332e09, #102a2540), url("/images/auth-register.jpg");
+}
+.authCover h2 {
+  color: white;
+  font-size: 56px;
+}
+.authBody {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 28px;
+}
+.authBody > .stack {
+  max-width: 430px;
+  width: 100%;
+  gap: 20px;
+}
+.authBody form {
+  gap: 18px;
+}
+.authBody input {
+  min-height: 50px;
+}
+.authBody input[type="checkbox"] {
+  min-height: 18px;
+}
+.authBody .btn {
+  min-height: 50px;
+}
+.passwordField {
+  position: relative;
+}
+.passwordField input {
+  padding-right: 47px;
+}
+.passwordField button {
+  position: absolute;
+  right: 5px;
+  top: 3px;
+  border: 0;
+}
+.center {
+  text-align: center;
+}
+.errorText {
+  color: var(--err);
+  font-size: 13px;
+}
+.cols2,
+.cols3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.article {
+  max-width: 740px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.article h2 {
+  margin-block: 14px;
+}
+.fieldActions {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-block: 14px;
+  border-top: 1px solid var(--border);
+}
+.fieldActions .btn.primary {
+  flex: 1;
+}
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.checkGrid label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .authGrid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .authCover {
+    display: none;
+  }
+  .authBody {
+    padding: 32px var(--gutter) calc(32px + env(safe-area-inset-bottom));
+  }
+  .authBody form {
+    gap: 15px;
+  }
+  .cols3,
+  .checkGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fieldActions {
+    margin-inline: -7px;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 380px) {
+  .cols2 {
+    gap: 10px;
+  }
+  .checkGrid label {
+    font-size: 12px;
+  }
+  .cols3 {
+    grid-template-columns: 1fr;
+  }
+}

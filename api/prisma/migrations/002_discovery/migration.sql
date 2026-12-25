@@ -1,0 +1,14 @@
+CREATE INDEX listing_search_idx ON listings USING gin(to_tsvector('simple',title||' '||description));
+CREATE INDEX property_bbox_idx ON property_locations USING gist((point::geometry));
+CREATE INDEX room_filters ON rooms(status,rent,area) WHERE deleted IS NULL;
+CREATE INDEX room_by_property ON rooms(property_id);
+CREATE INDEX listing_by_room ON listings(room_id,updated DESC);
+CREATE INDEX embeddings_cosine ON listing_embeddings USING hnsw(embedding vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS snapshot_visits ON appointments(listing_id,status);
+CREATE UNIQUE INDEX duplicate_alerts ON notifications(user_id,dedup) WHERE dedup IS NOT NULL;
+CREATE INDEX invoice_by_status ON invoices(status,due);
+CREATE INDEX slot_time ON slots(room_id,starts);
+CREATE INDEX property_owner_inventory ON properties(owner,deleted);
+CREATE INDEX listing_source ON listings(source);
+CREATE INDEX reports_pending ON reports(status,created);
+INSERT INTO amenities(code,label) VALUES ('AC','Máy lạnh'), ('WC','WC riêng'),('WIFI','Wi-Fi'),('PARKING','Chỗ để xe'),('KITCHEN','Bếp'),('BALCONY','Ban công'),('WINDOW','Cửa sổ'),('WASHER','Máy giặt'),('LIFT','Thang máy'),('CAMERA','Camera'),('FLEX','Tự do giờ giấc'),('PET','Cho nuôi thú cưng'),('PRIVATE','Không chung chủ'),('FURNISHED','Có nội thất'),('EMPTY','Không nội thất');
